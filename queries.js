@@ -15,6 +15,11 @@ async function runQueries() {
     console.log('\n1. Все товары с категориями:');
     console.log(JSON.stringify(products, null, 2));
 
+    const productById = await Product.findByPk(1);
+
+    console.log('\n2. Товар по ID:');
+    console.log(JSON.stringify(productById, null, 2));
+
     const expensiveProducts = await Product.findAll({
       where: {
         price: {
@@ -23,7 +28,7 @@ async function runQueries() {
       },
     });
 
-    console.log('\n2. Товары дороже 1000:');
+    console.log('\n3. Товары дороже 1000:');
     console.log(JSON.stringify(expensiveProducts, null, 2));
 
     const categoryProducts = await Product.findAll({
@@ -35,7 +40,7 @@ async function runQueries() {
       },
     });
 
-    console.log('\n3. Товары спортивной категории:');
+    console.log('\n4. Товары спортивной категории:');
     console.log(JSON.stringify(categoryProducts, null, 2));
 
     const newProduct = await Product.create({
@@ -44,7 +49,7 @@ async function runQueries() {
       categoryId: 1,
     });
 
-    console.log('\n4. Создан новый товар:');
+    console.log('\n5. Создан новый товар:');
     console.log(JSON.stringify(newProduct, null, 2));
 
     const searchProducts = await Product.findAll({
@@ -55,7 +60,7 @@ async function runQueries() {
       },
     });
 
-    console.log('\n5. Поиск товаров по названию:');
+    console.log('\n6. Поиск товаров по названию:');
     console.log(JSON.stringify(searchProducts, null, 2));
 
   } catch (error) {
